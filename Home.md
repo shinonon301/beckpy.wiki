@@ -18,8 +18,8 @@ beckpy とは Becky! Ver.2 を Python で操作できるようにするプラグ
 ## 特徴
 
 * Pythonを使い、Becky!のプラグインAPIをインタラクティブに操作できます
-* beckpy専用ライブラリであるBeckyを使用すると、もっと簡単に扱えるようになります
-* Beckyライブラリではメールを Python標準ライブラリである[email](https://docs.python.org/ja/3.14/library/email.html)
+* [[beckpy専用ライブラリであるBecky|Library]]を使用すると、もっと簡単に扱えるようになります
+* [[Beckyライブラリ|Library]]ではメールを Python標準ライブラリである[email](https://docs.python.org/ja/3.14/library/email.html)
   で扱えるので、高度なメール操作が簡単に実現できます
     - 参考として「現在のフォルダにあるメールから特定の単語が含まれるメールの件数を調べる」
       スクリプトを PlugIns\beckypy\beckpy_count.py に示しました。
@@ -149,7 +149,7 @@ print(f"総数 {cnt}件") # 最後に総件数を表示
 ## 専用ライブラリ(Becky.py)説明
 
 * Becky! Ver.2.85.01以上必須です
-* PlugIns\beckpy\Reference_Library.md 参照
+* [[PlugIns\beckpy\Reference_Library.md|Library]] 参照
 
 ----------------------------------------------------------------------
 ## Becky! API説明
@@ -158,7 +158,7 @@ print(f"総数 {cnt}件") # 最後に総件数を表示
   からダウンロードして、その中にある PlugInSDK-j.txt を参照してください。
 * 基本的に同じ関数名で bka. をつければ API を呼べます。
     - BKA_GetCurrentMail() → bka.GetCurrentMail()
-* その他詳細は、PlugIns\beckpy\Reference_API.md 参照
+* その他詳細は、[[PlugIns\beckpy\Reference_API.md|API/Callback]] 参照
 
 
 ----------------------------------------------------------------------
@@ -167,7 +167,7 @@ print(f"総数 {cnt}件") # 最後に総件数を表示
 * Callbackを受け取るにはスクリプトを PlugIns\beckpy\bkstartup に置いてください
 * beckpy_sample.py を参考にしてください
 * Becky!のメインメニュー→ツール→beckpy→「Startupスクリプトを再読み込み」で再読み込み可
-* その他詳細は、PlugIns\beckpy\Reference_API.md 参照
+* その他詳細は、[[PlugIns\beckpy\Reference_API.md|API/Callback]] 参照
 
 
 ----------------------------------------------------------------------
