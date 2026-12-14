@@ -30,7 +30,7 @@ beckpy とは Becky! Ver.2 を Python で操作できるようにするプラグ
 import Becky
 bk = Becky.Becky()
 cnt = 0
-for mail in bk.curfolder.mail:  # 現在のフォルダーの全メールを検索
+for mail in bk.curfolder.mails:  # 現在のフォルダーの全メールを検索
     plain_part = mail.email.get_body(preferencelist=("plain",)) # メールのPlainPartを得る
     if plain_part:
         if "しののん" in plain_part.get_content():  # PlainPartに"しののん"が含まれていれば
