@@ -12,6 +12,9 @@ beckpy とは Becky! Ver.2 を Python で操作できるようにするプラグ
 一応 MIT License としていますが、いわゆるフリーソフトとして公開します。
 読み方は、「べっきーぱいそん」でも「べっくぱい」でも、好きに読んでください。
 
+[[APIリファレンス|API-Callback]]  
+[[ライブラリリファレンス|Library]]
+
 ### サンプルスクリプト募集中！！！
 
 ----------------------------------------------------------------------
@@ -21,8 +24,10 @@ beckpy とは Becky! Ver.2 を Python で操作できるようにするプラグ
 * [[beckpy専用ライブラリであるBecky|Library]]を使用すると、もっと簡単に扱えるようになります
 * [[Beckyライブラリ|Library]]ではメールを Python標準ライブラリである[email](https://docs.python.org/ja/3.14/library/email.html)
   で扱えるので、高度なメール操作が簡単に実現できます
+* Python標準ライブラリの tkinter を使えば、簡単な GUI も作成可能です
     - 参考として「現在のフォルダにあるメールから特定の単語が含まれるメールの件数を調べる」
       スクリプトを PlugIns\beckypy\beckpy_count.py に示しました。
+      tkinterを使用した GUI バージョンの beckpy_count_gui.py も用意しました。
       これは簡単すぎる例ですが、Pythonは強力な正規表現も使えますので
       もっと凝ったことも簡単に実現できます。
 
@@ -33,7 +38,7 @@ cnt = 0
 for mail in bk.curfolder.mails:  # 現在のフォルダーの全メールを検索
     plain_part = mail.email.get_body(preferencelist=("plain",)) # メールのPlainPartを得る
     if plain_part:
-        if "しののん" in plain_part.get_content():  # PlainPartに"しののん"が含まれていれば
+        if "よろしく" in plain_part.get_content():  # PlainPartに"よろしく"が含まれていれば
             print(mail.sdate, mail.subject) # 送信日時と件名を表示し
             cnt += 1 # カウンタをプラス
 print(f"総数 {cnt}件") # 最後に総件数を表示
@@ -76,7 +81,7 @@ print(f"総数 {cnt}件") # 最後に総件数を表示
 * PlugIns\beckpy\Reference_API.md … BeckyAPI/Callbackリファレンス
 * PlugIns\beckpy\Reference_Library.md … Beckyライブラリのリファレンス
 * PlugIns\beckpy\beckpy.ini … beckpy INIファイル
-* PlugIns\beckpy\Becky.py … Beckyライブラリ(後述)
+* PlugIns\beckpy\Becky.py … BeckyAPIラッパーライブラリ(後述)
 * PlugIns\beckpy\logger.py … ロガースクリプト
     - 使い方はサンプルスクリプトを参考にしてください
 * PlugIns\beckpy\beckpy_ical.py … サンプルスクリプト1
@@ -88,6 +93,9 @@ print(f"総数 {cnt}件") # 最後に総件数を表示
 * PlugIns\beckpy\beckpy_count.py … サンプルスクリプト3
     - 現在のフォルダにあるメールから特定の単語が含まれる
       メールの件数を調べる
+* PlugIns\beckpy\beckpy_count_gui.py … サンプルスクリプト4
+    - 現在のフォルダにあるメールから特定の単語が含まれる
+      メールの件数を調べるGUI版
 * PlugIns\beckpy\bkstartup\beckpy_sample.py … コールバックサンプルスクリプト
     - Becky!からの全コールバックを受け取りログ出力するスクリプト
 
@@ -148,6 +156,7 @@ print(f"総数 {cnt}件") # 最後に総件数を表示
 ----------------------------------------------------------------------
 ## 専用ライブラリ(Becky.py)説明
 
+* BeckyAPI のラッパーライブラリです
 * Becky! Ver.2.85.01以上必須です
 * [[PlugIns\beckpy\Reference_Library.md|Library]] 参照
 
@@ -179,6 +188,8 @@ print(f"総数 {cnt}件") # 最後に総件数を表示
   「x86 Native Tools Command Prompt for VS2022」を実行し、CMakeLists.txt
   があるフォルダに cd して以下のようにすればビルドできます。
   ```
+  C:\VS2022\source> git clone https://github.com/shinonon301/beckpy
+  C:\VS2022\source> cd beckpy
   C:\VS2022\source\beckpy> cmake -B build
   C:\VS2022\source\beckpy> cmake --build build --config Release
     → C:\VS2022\source\beckpy\build\Release\beckpy.dll にbuildできる
