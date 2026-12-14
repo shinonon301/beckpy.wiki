@@ -275,7 +275,7 @@ Becky自体を扱うクラスです。BeckyAPIも扱います。
 - BeckyAPI GetUILanguage()を返します
 #### uijp
 - 型 - bool
-- BeckyAPI GetUILanguage()=="ja"のときTrue
+- BeckyAPI GetUILanguage()が"ja"ならTrue
 #### curmailbox
 - 型 - Becky.Mailbox
 - 現在のメールボックスを返します。セットすると現在のメールボックスを変更します
