@@ -19,13 +19,13 @@
 XXXXXXXX.mb\
 XXXXXXXX.mb\
 XXXXXXXX.mb\
->>> for folder in bk.mailbox[0].folders:
+>>> for folder in bk.mailboxes[0].folders:
 ...   print(folder.name)
 ...
 受信箱
 送信箱
   :
->>> fol = bk.mailbox[0].folders[10]
+>>> fol = bk.mailboxes[0].folders[10]
 >>> fol
 Becky.Folder(id='XXXXXXXX.mb\\hogehoge', name='hogehoge', type='normal', level=2, count=100, unread=0)
 >>> for mail in fol.mails:
