@@ -115,18 +115,18 @@ mail = Becky.Mail(bka.GetCurrentMail()) ←メールIDからも生成可
 - 型 - email.message.EmailMessage
 - メールのヘッダのみをPython標準ライブラリemailの email.message.EmailMessage オブジェクトで返します
 - 巨大なメールをemailで得ると遅いので、本文の必要がないときはこちらを使う方が早いです
-### charset
+#### charset
 - 型 - tuple
 - メールのcharsetを (codepage: int, charset: str) の tuple で返します
 - 例：(932, 'ISO-2022-JP')、(65001, 'UTF-8')、...
-### flag
+#### flag
 - 型 - bool
 - メールのフラグ
 - 代入するとメールのフラグを変更できます
-### folder
+#### folder
 - 型 - Becky.Folder
 - そのメールのフォルダを返します
-### datadir
+#### datadir
 - 型 - str
 - そのメールのファイル実体があるディレクトリを返します
 
