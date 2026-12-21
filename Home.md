@@ -21,12 +21,12 @@ beckpy とは Becky! Ver.2 を Python で操作できるようにするプラグ
 ## 特徴
 
 * Pythonを使い、Becky!のプラグインAPIをインタラクティブに操作できます
-* [[beckpy専用ライブラリであるBecky|Library]]を使用すると、もっと簡単に扱えるようになります
-* [[Beckyライブラリ|Library]]ではメールを Python標準ライブラリである[email](https://docs.python.org/ja/3.14/library/email.html)
+* beckpy専用ラッパーライブラリであるBeckyを使用すると、もっと簡単に扱えるようになります
+* Beckyライブラリではメールを Python標準ライブラリである[email](https://docs.python.org/ja/3.14/library/email.html)
   で扱えるので、高度なメール操作が簡単に実現できます
 * Python標準ライブラリの tkinter を使えば、簡単な GUI も作成可能です
     - 参考として「現在のフォルダにあるメールから特定の単語が含まれるメールの件数を調べる」
-      スクリプトを PlugIns\beckypy\beckpy_count.py に示しました。
+      スクリプトを PlugIns\beckypy\beckpy_count.py に用意しました。
       tkinterを使用した GUI バージョンの beckpy_count_gui.py も用意しました。
       これは簡単すぎる例ですが、Pythonは強力な正規表現も使えますので
       もっと凝ったことも簡単に実現できます。
@@ -35,7 +35,7 @@ beckpy とは Becky! Ver.2 を Python で操作できるようにするプラグ
 import Becky
 bk = Becky.Becky()
 cnt = 0
-for mail in bk.curfolder.mails:  # 現在のフォルダーの全メールを検索
+for mail in bk.curfolder.mail:  # 現在のフォルダーの全メールを検索
     plain_part = mail.email.get_body(preferencelist=("plain",)) # メールのPlainPartを得る
     if plain_part:
         if "よろしく" in plain_part.get_content():  # PlainPartに"よろしく"が含まれていれば
@@ -45,8 +45,7 @@ print(f"総数 {cnt}件") # 最後に総件数を表示
 ```
 
 * Becky! Ver.2.85.01の最新APIに対応(Beckyライブラリは最新API専用)
-* etc...
-
+* コンソール画面では Pygments等を用いた色付けやコード補完が行えます(要別途ライブラリインストール)
 
 
 ----------------------------------------------------------------------
@@ -84,6 +83,9 @@ print(f"総数 {cnt}件") # 最後に総件数を表示
 * PlugIns\beckpy\Becky.py … BeckyAPIラッパーライブラリ(後述)
 * PlugIns\beckpy\logger.py … ロガースクリプト
     - 使い方はサンプルスクリプトを参考にしてください
+* PlugIns\beckpy\openconsole.py … beckpyのコンソールを開くときのスクリプト
+    - 基本的にはこのファイルは編集したり、beckpyから実行したりしないでください
+    - これを変更するとコンソールウィンドウの動作をカスタマイズできます
 * PlugIns\beckpy\beckpy_ical.py … サンプルスクリプト1
     - 現在選択したメールに text/calendar が含まれていたら、
       予定内容を本文の先頭にテンポラリで追記するスクリプト
@@ -96,8 +98,12 @@ print(f"総数 {cnt}件") # 最後に総件数を表示
 * PlugIns\beckpy\beckpy_count_gui.py … サンプルスクリプト4
     - 現在のフォルダにあるメールから特定の単語が含まれる
       メールの件数を調べるGUI版
+* PlugIns\beckpy\beckpy_menusample.py … サンプルスクリプト5
+    - OnMenuInit, RegisterCommand, RegisterUICallbackのサンプルスクリプト
 * PlugIns\beckpy\bkstartup\beckpy_sample.py … コールバックサンプルスクリプト
     - Becky!からの全コールバックを受け取りログ出力するスクリプト
+* PlugIns\beckpy\bkstartup\beckpy_gui.py … beckpy GUI設定画面スクリプト
+    - beckpyのGUI設定画面
 
 
 ----------------------------------------------------------------------
@@ -151,6 +157,46 @@ print(f"総数 {cnt}件") # 最後に総件数を表示
 * デバッグ用として bka.MessageBox(hwnd, message, caption, cmd) が使えます。
   Windows API の MessageBox を実行します。当然 MessageBox を閉じるまで
   スクリプトが止まるので注意してください。
+* 別途、py -3.14-32 -m pip install prompt_toolkit pygments
+  として prompt_toolkit pygments を python にインストールしておくと、
+  コンソール入力中のリアルタイムの色付けや、動的な入力補完が可能になります。
+
+
+----------------------------------------------------------------------
+## GUI設定画面
+
+Becky!のツール→beckpy→beckpy GUI設定で開きます。
+デフォルトではCtrl+Shift+Pでも開きます。
+
+### スクリプトタブ
+
+* PlugIns\beckpyフォルダに置かれているスクリプト一覧が表示されます。
+* 選択すると下段にファイル先頭のコメント文が表示されます。
+* 「実行」を押すと、選択中のスクリプトが実行されます。
+* 「編集」を押すと、IDLE(Python製エディタ)でスクリプトが開きます。
+
+### bkstartupタブ
+
+* PlugIns\beckpy\bkstartupフォルダに置かれているコールバック対応スクリプト一覧が表示されます。
+* 選択すると下段にファイル先頭のコメント文と、認識中のコールバック一覧が表示されます。
+* 「Reload」を押すと、選択中のスクリプトがReloadされます。
+* 「編集」を押すと、IDLE(Python製エディタ)でスクリプトが開きます。
+* 「全てReload」を押すと、bkstartup中の全てのスクリプトがReloadされます。
+    - beckpy_guiをReloadすると、Becky!メニューからの実行ができなくなる
+      (BKC_OnMenuInit-bka.BKC_MENU_MAINはBecky!起動時にしか呼ばれないため)ので注意してください
+
+### ログタブ
+
+* PlugIns\beckpy\log中に置かれているログファイル一覧が表示されます。
+* 「Tailを開く」ボタンを押すと、選択中のログファイルを追いかけるTailウィンドウが開きます。
+* 「フォルダを開く」ボタンを押すと、ログフォルダをexplorerで開きます。
+
+### 設定タブ
+
+* 「コンソールウィンドウを開く」「beckpy GUI設定を開く」のショートカットキーを変更できます。
+* Keyは、Windowsの [Virtual-Keyコード](https://learn.microsoft.com/ja-jp/windows/win32/inputdev/virtual-key-codes)、または英字数字です。
+* Shiftは、0x20だと +Ctrl、0x40だと +Shift、0x60だと +Ctrl+Shift、0xfeだと +Altになります。
+* 「設定更新」ボタンを押すと変更されます。
 
 
 ----------------------------------------------------------------------
