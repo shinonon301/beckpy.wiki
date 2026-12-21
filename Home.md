@@ -121,7 +121,7 @@ C:\>py -0
     * %LOCALAPPDATA%\py.ini
     * py.exe と同一フォルダの py.ini
 
-で変更できます。詳細はWeb検索してみてください。
+で変更することも可能です。詳細はWeb検索してみてください。
 
 ```
 [defaults]
