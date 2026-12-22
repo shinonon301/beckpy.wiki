@@ -229,6 +229,7 @@ Becky!のツール→beckpy→beckpy GUI設定で開きます。
 
 * PlugIns\beckpy\log中に置かれているログファイル一覧が表示されます。
 * 「Tailを開く」ボタンを押すと、選択中のログファイルを追いかけるTailウィンドウが開きます。
+    - 試しに log_bkstartup.beckpy_sample.log の Tailを開き、Becky!を色々操作してみてください
 * 「フォルダを開く」ボタンを押すと、ログフォルダをexplorerで開きます。
 
 ### 設定タブ
