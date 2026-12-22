@@ -278,12 +278,14 @@ Becky!のツール→beckpy→beckpy GUI設定で開きます。
   C:\VS2022\source> git clone https://github.com/shinonon301/beckpy
   C:\VS2022\source> cd beckpy
   C:\VS2022\source\beckpy> cmake -B build
-  C:\VS2022\source\beckpy> cmake --build build --config Release
-    → C:\VS2022\source\beckpy\build\Release\beckpy.dll にbuildできる
+  C:\VS2022\source\beckpy> cmake --build build --config Release --target makezip
+    → C:\VS2022\source\beckpy\build\Release に beckpy-X.XX.XX.zip ができるので、
+       それを解凍して Becky! のデータフォルダ(e.g. C:\Becky!\Yourname)の中の
+       PlugIns フォルダの中に入れてください。（ご自身が作成・改造したスクリプトを
+       誤って上書きしないように注意してください）
   ```
 * インストールするには「cmake --install build」でもできますが、スクリプト
-  ファイルも上書きされてしまう可能性があるので、初回だけにして、更新時は
-  beckpy.dll だけを手で上書きしたほうが良いと思います。
+  ファイルも上書きされてしまう可能性があるので、気をつけてください。
 
 
 ----------------------------------------------------------------------
