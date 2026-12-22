@@ -262,7 +262,7 @@ Becky!のツール→beckpy→beckpy GUI設定で開きます。
 
 * Callbackを受け取るにはスクリプトを PlugIns\beckpy\bkstartup に置いてください
 * beckpy_sample.py を参考にしてください
-* Becky!のメインメニュー→ツール→beckpy→「Startupスクリプトを再読み込み」で再読み込み可
+* beckpy GUIからbkstartupタブの「Reload」「全てReload」で再読み込み可
 * その他詳細は、[[PlugIns\beckpy\Reference_API.md|API/Callback]] 参照
 
 
