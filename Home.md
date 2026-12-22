@@ -128,6 +128,17 @@ C:\>py -0
 python=3.11
 ```
 
+また、pip を使う際にも注意が必要です。pip はシステム環境変数 PATH の
+順番で最初に見つかったものが使われるので、beckpy用に 32bit Python
+に対して明示的にライブラリをインストールするときは、
+
+```
+C:\>py -3.14-32 -m pip install hogehoge
+```
+
+というように py コマンドで pip をモジュール指定して使うようにすると
+良いでしょう。
+
 
 ----------------------------------------------------------------------
 ## 使用法
@@ -180,9 +191,15 @@ python=3.11
 * デバッグ用として bka.MessageBox(hwnd, message, caption, cmd) が使えます。
   Windows API の MessageBox を実行します。当然 MessageBox を閉じるまで
   スクリプトが止まるので注意してください。
-* 別途、py -3.14-32 -m pip install prompt_toolkit pygments
+* 別途、pip install prompt_toolkit pygments (前項pipの注意点も参照)
   として prompt_toolkit pygments を python にインストールしておくと、
   コンソール入力中のリアルタイムの色付けや、動的な入力補完が可能になります。
+* BeckyAPIではありませんが、以下のようなbeckpy内部情報取得関数があります。
+  詳細は[APIリファレンス](https://github.com/shinonon301/beckpy/wiki/API-Callback)を参照してください。
+    - bka.startup - bkstartupファイル内のスクリプト読み込み状況を得る
+    - bka.reloadstartup - bkstartupスクリプト再読み込み
+    - bka.callback - bka.RegisterCommand()の登録状況を得る
+    - bka.uicallback - bka.RegisterUICallback()の登録状況を得る
 
 
 ----------------------------------------------------------------------
