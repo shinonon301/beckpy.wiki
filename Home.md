@@ -164,7 +164,7 @@ C:\>py -3.14-32 -m pip install hogehoge
   runscript("myscript.py")で実行してください。
 * サンプルとして beckpy_ical.py という、現在選択したメールに text/calendar が
   含まれていたら、予定内容を本文の先頭にテンポラリで追記するスクリプトが入っています。
-  あらかじめ Windowsのコマンドプロンプトから py -3.14-32 -m pip install icalendar で
+  あらかじめ Windowsのコマンドプロンプトから pip install icalendar (前項pip注意点参照)で
   icalendar ライブラリをインストールしておいてください。そして、text/calendar
   が含まれるメール(e.g. Microsoft Teams からの会議案内メール)を開いて、
   コンソールウィンドウから runscript("beckpy_ical.py") を実行すれば動作確認できます。
