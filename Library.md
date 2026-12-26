@@ -84,8 +84,18 @@ mail = Becky.Mail(bka.GetCurrentMail()) ←メールIDからも生成可
 - 型 - str
 - メールID
 #### status
-- 型 - int
+- 型 - MailStatus
 - 状態
+    - READ - 既読
+    - FORWARDED - 転送済み
+    - REPLIED - 返信済み
+    - ATTACHMENT - 添付あり
+    - PARTIAL - 分割メール
+    - REDIRECT - リダイレクト
+    - FLAGGED - フラグ付き
+    - HTML - HTMLメール
+    - TOME - Toが自分宛て
+    - CCME - Ccに自分宛て
 #### sdate
 - 型 - datetime
 - 送信日時
@@ -183,9 +193,9 @@ mail = Becky.Mail(bka.GetCurrentMail()) ←メールIDからも生成可
     - メールの新しい状態のフラグ
 - 説明
     - 変えられるのは次のフラグだけです。ほかのフラグは無視します。
-        - bka.MESSAGE_READ 既読
-        - bka.MESSAGE_FORWARDED 転送済み
-        - bka.MESSAGE_REPLIED 返信済み
+        - MailStatus.READ 既読
+        - MailStatus.FORWARDED 転送済み
+        - MailStatus.REPLIED 返信済み
 
 
 ----------------------------------------------------------------------
