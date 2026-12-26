@@ -237,7 +237,13 @@ Becky!のツール→beckpy→beckpy GUI設定で開きます。
 * 「コンソールウィンドウを開く」「beckpy GUI設定を開く」のショートカットキーを変更できます。
 * Keyは、Windowsの [Virtual-Keyコード](https://learn.microsoft.com/ja-jp/windows/win32/inputdev/virtual-key-codes)、または英字数字です。
 * Shiftは、0x20だと +Ctrl、0x40だと +Shift、0x60だと +Ctrl+Shift、0xfeだと +Altになります。
-* 「設定更新」ボタンを押すと変更されます。
+* コンソール種類でCommand(WindowsのCommandプロンプト、デフォルト)かIDLE Shellから選択できます
+    - Commandの方が反応が良いですが、基本的にBecky!自身のコンソール画面なので、
+      Becky!のカレントウィンドウの変化(フォルダを移動した時)に追従したり、
+      ×ボタンでウィンドウを閉じることができません(それをできるようにすると、Becky!ごと終了してしまう)
+    - IDLEはPythonに標準で付属する学習向けの軽量な統合開発環境(IDE)で高機能で、
+      helpコマンドでdocstringを閲覧できたりするのは良いですが、反応はイマイチです。
+* 「設定更新」ボタンを押すと設定が変更されます。
 
 
 ----------------------------------------------------------------------
