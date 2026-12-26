@@ -83,9 +83,14 @@ print(f"総数 {cnt}件") # 最後に総件数を表示
 * PlugIns\beckpy\Becky.py … BeckyAPIラッパーライブラリ(後述)
 * PlugIns\beckpy\logger.py … ロガースクリプト
     - 使い方はサンプルスクリプトを参考にしてください
-* PlugIns\beckpy\openconsole.py … beckpyのコンソールを開くときのスクリプト
+* PlugIns\beckpy\initbka.py … beckpy初期化時に必ず実行されるスクリプト
     - 基本的にはこのファイルは編集したり、beckpyから実行したりしないでください
-    - これを変更するとコンソールウィンドウの動作をカスタマイズできます
+* PlugIns\beckpy\openconsole.py … beckpyのCommandコンソールを開くときのスクリプト
+    - 基本的にはこのファイルは編集したり、beckpyから実行したりしないでください
+    - これを変更するとCommandコンソールウィンドウの動作をカスタマイズできます
+* PlugIns\beckpy\openidleconsole.py … beckpyのIDLEコンソールを開くときのスクリプト
+    - 基本的にはこのファイルは編集したり、beckpyから実行したりしないでください
+    - これを変更するとIDLEコンソールウィンドウの動作をカスタマイズできます
 * PlugIns\beckpy\beckpy_ical.py … サンプルスクリプト1
     - 現在選択したメールに text/calendar が含まれていたら、
       予定内容を本文の先頭にテンポラリで追記するスクリプト
