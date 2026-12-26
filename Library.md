@@ -11,7 +11,7 @@
 ### インタラクティブコンソール
 
 ```python
->>> from Becky import Becky
+>>> from Becky import Becky, MailStatus
 >>> bk = Becky()
 >>> for mailbox in bk.mailboxes:
 ...   print(mailbox.id)
