@@ -73,7 +73,7 @@ print(f"総数 {cnt}件") # 最後に総件数を表示
 メールを扱うクラスです。
 
 ```python
-from Becky import becky
+from Becky import Becky, MailStatus
 bk = Becky()
 mail = bk.curmail
 mail = Becky.Mail(bka.GetCurrentMail()) ←メールIDからも生成可
